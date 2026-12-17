@@ -113,9 +113,11 @@ def build_parser():
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_list = sub.add_parser("list", help="List models installed in Ollama")
+    p_list.add_argument("--url", default=DEFAULT_URL, help="Ollama base URL (default: http://localhost:11434)")
     p_list.set_defaults(func=cmd_list)
 
     p_export = sub.add_parser("export", help="Export a conversation file to Markdown/JSON")
+    p_export.add_argument("--url", default=DEFAULT_URL, help="Ollama base URL (default: http://localhost:11434)")
     p_export.add_argument("--file", required=True, help="Path to conversation JSON file")
     p_export.add_argument("--out", default=".", help="Output directory (default: current directory)")
     p_export.add_argument("--format", choices=("md", "json", "both"), default="both")

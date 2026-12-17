@@ -123,7 +123,12 @@ def test_cli_export_invalid_json(tmp_path, capsys):
     assert code == 1
 
 
-def urllib_error():
-    import urllib.error
-
-    return urllib.error
+def test_cli_list_url_after_subcommand(monkeypatch, capsys):
+    payload = json.dumps({"models": []}).encode()
+    fake = mock.Mock(read=mock.Mock(return_value=payload))
+    fake.__enter__ = mock.Mock(return_value=fake)
+    fake.__exit__ = mock.Mock(return_value=False)
+    monkeypatch.setattr(ollama_export.urllib.request, "urlopen", mock.Mock(return_value=fake))
+    code = ollama_export.main(["list", "--url", "http://localhost:11434"])
+    assert code == 0
+    assert "No models found" in capsys.readouterr().out

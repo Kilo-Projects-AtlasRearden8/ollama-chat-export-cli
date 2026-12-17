@@ -13,6 +13,7 @@ Files:
 - `README.md` — usage, commands, output format, license, credit
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - `STATUS.md` — this file
+- `.gitignore` — excludes Python caches and editor files
 
 ## How to run
 
@@ -20,7 +21,7 @@ Python 3 required; no extra packages.
 
 ```bash
 # List models installed in your local Ollama
-python3 ollama_export.py list
+python3 ollama_export.py list --url http://localhost:11434
 
 # Export a conversation to Markdown and JSON
 python3 ollama_export.py export --file conversation.json --out ./exports --format both
@@ -43,14 +44,19 @@ python3 -m pytest -q
 
 ## Verification results
 
-- `python3 -m pytest -q`: 11 passed
-- CLI smoke test: `export` wrote `.md` and `.json` files with correct formatting;
-  `list` connected to the local Ollama instance and printed installed models
+- `python3 -m pytest -q`: 12 passed
+- CLI smoke test: `--url` works before *and* after the subcommand; `list`
+  connected to the local Ollama instance and printed installed models;
+  `export` wrote `.md` and `.json` files with correct formatting
 - Local-first: no API keys, no accounts, no secrets or personal data in files
+- README contains a Usage section with copy-paste commands; LICENSE present
+  with exact copyright line `Copyright (c) 2026 Asdale Dynamics, LLC`; README
+  credits Asdale Dynamics, LLC
 
 ## Known gaps
 
 - Ollama's server API does not store chat history, so `export` reads a
   conversation JSON file the user provides (Ollama message format) rather than
-  pulling history from the server.
+  pulling history from the server. This is inherent to Ollama: history is
+  client-managed, not server-exposed.
 - `list` requires a running local Ollama instance; `export` works offline.
